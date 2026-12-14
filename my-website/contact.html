@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ken.M | Contact</title>
+</head>
+<body>
+
+    <header>
+        <h1>Your Name</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h2>Get In Touch</h2>
+
+            <form action="mailto:you@example.com" method="POST" enctype="text/plain">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                    <option value="general">General</option>
+                    <option value="project">Project Inquiry</option>
+                    <option value="collab">Collaboration</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send</button>
+            </form>
+
+            <p>Or email me directly: <a href="mailto:ken@muritu.top">My Email</a></p>
+
+            <address>
+                <p>Ken.M<br>
+                Nairobi, Kenya<br>
+                <a href="https://muritu.top">muritu.top</a></p>
+            </address>
+
+            <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=36.8,-1.4&layer=mapnik"
+                            width="400" height="200" title="My location"></iframe>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Ken.M. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
