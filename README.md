@@ -38,28 +38,72 @@ Inside the pages I used:
 
 ## CSS: the design
 
-**Keep it small.** The design uses one paper colour, one dark colour and one orange.
+All the styling is in one file, `style.css`, so a change there updates all three pages.
 
-**One signature detail.** A solid orange block sits behind photos and buttons. It is a single line:
+### Colours
+
+| Colour | Code | Used for |
+| --- | --- | --- |
+| Cream | `#f7f3ea` | Page background |
+| Near black | `#1c1a17` | Text, lines and buttons |
+| Burnt orange | `#b8420f` | The accent: blocks, underlines and the top stripe |
+
+Form boxes and button text are white.
+
+### The tab icon (favicon)
+
+The small orange square in the browser tab is not an image file. It is a tiny SVG drawing written inside the link, in the `<head>` of every page:
+
+```html
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23b8420f'/%3E%3C/svg%3E">
+```
+
+Read it as: draw a 16 by 16 square (`rect`) and fill it orange. `%3C` means `<`, `%3E` means `>` and `%23` means `#`, because those characters are written as codes inside a link.
+
+### The page frame
 
 ```css
-.shadow {
-    box-shadow: 12px 12px 0 #b8420f;
+body {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    border-top: 8px solid #b8420f;
+    line-height: 1.6;
 }
 ```
 
-The `0` means no blur, which gives a sharp block instead of a soft shadow.
+- `max-width` with `margin: auto` keeps the content narrow and centred.
+- `padding` stops text touching the screen edge.
+- `border-top` is the orange stripe at the top of each page.
+- `line-height` gives the lines room to breathe.
 
-**Two fonts.** Georgia for headings and the device's own font for everything else, so nothing has to be downloaded.
+### Text and links
 
-**A centred page.** `max-width` stops lines getting too long and `margin: auto` centres the page.
+- Headings use Georgia; everything else uses `system-ui`, the device's own font.
+- `text-decoration-color` keeps link text dark but makes the underline orange.
 
-**Side by side, then stacked.** Flexbox puts text and photo next to each other, and moves one below the other on a phone:
+### Header and menu
+
+`display: flex` with `justify-content: space-between` puts my name on the left and the menu on the right. `margin-left` spaces the menu links. The current page is bold:
+
+```css
+nav a[aria-current] {
+    font-weight: bold;
+}
+```
+
+The HTML marks that link with `aria-current="page"`, so I did not need a class.
+
+### The opening of each page
+
+Every page starts the same way: a heading, one line, a button and a picture.
 
 ```css
 .row {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
 }
 
 .row > * {
@@ -67,7 +111,39 @@ The `0` means no blur, which gives a sharp block instead of a soft shadow.
 }
 ```
 
-**Small touches.** `:hover` changes the button colour, `:focus-visible` outlines the selected item for keyboard users, and `nav a[aria-current]` makes the current page bold.
+Each half wants to be at least 250px wide. When both no longer fit, the second moves underneath. That is why the site works on a phone without media queries. The Contact page uses the same `row` for the form and address.
+
+### The orange block
+
+```css
+.shadow {
+    box-shadow: 12px 12px 0 #b8420f;
+}
+```
+
+The numbers are: 12px right, 12px down, 0 blur. No blur makes a solid block. It is on the pictures and the map, and buttons have a 6px version.
+
+### Pictures
+
+- `img { max-width: 100%; }` stops a picture being wider than its space.
+- The school and desk photos have `width: 100%` plus a `max-width` of 300px and 400px, so they fit small screens and do not grow too big on large ones.
+
+### Buttons
+
+The same `button` class styles a link (`<a>`) and a form `<button>`, so they look alike. On `:hover` the button turns orange and its block turns dark.
+
+### Table, form and map
+
+- `border-collapse: collapse` joins the cell lines into one line per row.
+- `label { display: block; }` puts each label above its box.
+- `box-sizing: border-box` counts padding inside the 100% width, so form boxes and the map do not stick out.
+
+### Spacing and finishing
+
+- `margin: 48px 0` on sections separates them with space instead of boxes.
+- The footer has a thin line above it.
+- `:focus-visible` draws an orange outline around the selected item for keyboard users.
+- `font-style: normal` stops the address showing in italics.
 
 ## What I learnt
 
