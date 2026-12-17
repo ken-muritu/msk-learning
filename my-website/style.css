@@ -67,6 +67,7 @@ img {
 }
 
 table {
+    border-collapse: collapse;
     width: 100%;
     text-align: left;
 }
@@ -98,6 +99,7 @@ footer {
 }
 
 section > img {
+    width: 100%;
     max-width: 300px;
 }
 
@@ -114,9 +116,25 @@ address {
 }
 
 article > img {
+    width: 100%;
     max-width: 400px;
 }
 
 iframe.shadow, article > img {
     margin-bottom: 12px;
+}
+
+th, td {
+    padding: 8px 8px 8px 0;
+    border-bottom: 1px solid #1c1a17;
+}
+
+.button:hover {
+    background: #b8420f;
+    box-shadow: 6px 6px 0 #1c1a17;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #b8420f;
 }
