@@ -3,81 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Kennedy Muritu (Ken.M) by message, email or post.">
     <title>Ken.M | Contact</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23b8420f'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="wrap header-inner">
-            <a class="brand" href="index.html">Ken.M</a>
-            <nav class="site-nav" aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="about.html">About</a>
-                <a href="contact.html" aria-current="page">Contact</a>
-            </nav>
-        </div>
+    <header>
+        <a href="index.html"><strong>Ken.M</strong></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
     </header>
 
-    <main id="main" class="wrap">
-        <section class="page-intro">
-            <h1>Contact me.</h1>
+    <main>
+        <section class="row">
+            <div>
+                <h1>Contact me.</h1>
+                <p>Send a message about a project or a collaboration.</p>
+                <a class="button" href="#message-form">Write to me</a>
+            </div>
+            <div>
+                <img class="shadow" src="images/kennedy.jpg" alt="Kennedy Muritu smiling at a tech event">
+            </div>
         </section>
 
-        <section class="section">
-            <div class="contact-grid">
-                <div>
-                    <h2>Send a message</h2>
-                    <form action="mailto:ken@muritu.top" method="POST" enctype="text/plain">
-                        <div class="field">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Jane Doe" required>
-                        </div>
-                        <div class="field">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-                        </div>
-                        <div class="field">
-                            <label for="subject">Subject</label>
-                            <select id="subject" name="subject">
-                                <option value="general">General</option>
-                                <option value="project">Project Inquiry</option>
-                                <option value="collab">Collaboration</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Write your message here." required></textarea>
-                        </div>
-                        <button class="btn" type="submit">Send</button>
-                    </form>
-                </div>
+        <section class="row">
+            <form id="message-form" action="mailto:ken@muritu.top" method="post" enctype="text/plain">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
 
-                <aside class="info">
-                    <h2>Email and address</h2>
-                    <p>Or email me directly: <a href="mailto:ken@muritu.top">ken@muritu.top</a></p>
-                    <address>
-                        Ken.M<br>
-                        Nairobi, Kenya<br>
-                        <a href="https://muritu.top">muritu.top</a>
-                    </address>
-                    <iframe class="map"
-                        src="https://www.openstreetmap.org/export/embed.html?bbox=36.75%2C-1.35%2C36.90%2C-1.25&amp;layer=mapnik&amp;marker=-1.2921%2C36.8219"
-                        title="Map of my location in Nairobi"
-                        loading="lazy"></iframe>
-                </aside>
-            </div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                    <option>General</option>
+                    <option>Project Inquiry</option>
+                    <option>Collaboration</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button class="button">Send</button>
+            </form>
+
+            <aside>
+                <h2>Email and address</h2>
+                <address>
+                    Nairobi, Kenya<br>
+                    <a href="mailto:ken@muritu.top">ken@muritu.top</a><br>
+                    <a href="https://muritu.top">muritu.top</a>
+                </address>
+                <iframe class="shadow" src="https://www.openstreetmap.org/export/embed.html?bbox=36.75%2C-1.35%2C36.90%2C-1.25&amp;layer=mapnik&amp;marker=-1.2921%2C36.8219" title="Map of Nairobi"></iframe>
+            </aside>
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap footer-inner">
-            <p>&copy; 2026 Ken.M. All rights reserved.</p>
-            <p><a href="mailto:ken@muritu.top">ken@muritu.top</a></p>
-        </div>
+    <footer>
+        <p>&copy; 2026 Kennedy Muritu &middot; <a href="mailto:ken@muritu.top">ken@muritu.top</a></p>
     </footer>
 </body>
 </html>
