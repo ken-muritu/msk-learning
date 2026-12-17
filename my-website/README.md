@@ -2,7 +2,7 @@
 
 A three-page website built with only **HTML** and **CSS**, as part of my learning at Moringa School.
 
-To view it, open `my-website/index.html` in a browser.
+To view it, open `index.html` in a browser.
 
 ## The files
 
